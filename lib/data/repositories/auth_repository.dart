@@ -15,7 +15,9 @@ class AuthRepository {
     try {
       await _googleSignIn.initialize(
         serverClientId:
-            '87357387149-16139ulhshbjigab402nq5hg3itg2gka.apps.googleusercontent.com',
+            '1018160748972-6e23hopue4u0afvt4rmn0prc4kmacqei.apps.googleusercontent.com',
+        clientId:
+            '1018160748972-6e23hopue4u0afvt4rmn0prc4kmacqei.apps.googleusercontent.com',
       );
     } catch (e) {
       print("Google Sign In Initialization Error: $e");

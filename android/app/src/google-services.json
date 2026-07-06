@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "1018160748972",
+    "project_id": "note-backend-501208",
+    "storage_bucket": "note-backend-501208.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1018160748972:android:0706ed5173fad401294209",
+        "android_client_info": {
+          "package_name": "com.epitoni.notes_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1018160748972-13kbagajfsol0j5tl5vmrth2gal3qrlg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.epitoni.notes_app",
+            "certificate_hash": "ba1715a98b73882be55acc737ed8079221a30053"
+          }
+        },
+        {
+          "client_id": "1018160748972-qumtovhu8movsda9ukr46jfkbnpqisuf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.epitoni.notes_app",
+            "certificate_hash": "34a534838b1809b13e460e9e83d0f5ab008bf5d7"
+          }
+        },
+        {
+          "client_id": "1018160748972-6e23hopue4u0afvt4rmn0prc4kmacqei.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNlgheSKVxyFpQ8d48dONrRCKsnws-FAs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1018160748972-6e23hopue4u0afvt4rmn0prc4kmacqei.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1018160748972-vbrc8c5vsh6397kh2jdnputfbs22l18l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.epitoni.notesApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

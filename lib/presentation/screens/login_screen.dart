@@ -42,7 +42,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           : const Color(0xFFF8FAFC),
       body: Stack(
         children: [
-          // Ambient Pulsing Background Orb
           TweenAnimationBuilder<double>(
             tween: Tween<double>(begin: 0.8, end: 1.2),
             duration: const Duration(seconds: 4),
@@ -71,7 +70,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             },
           ),
 
-          // Centered Content Canvas
           Center(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -132,7 +130,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         const SizedBox(height: 32),
 
-                        // Typographic Titles
                         Text(
                           "Keep Context.",
                           style: TextStyle(
@@ -157,8 +154,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
                         const SizedBox(height: 48),
-
-                        // Tactile High-Fidelity Interaction Button
                         if (authState.isLoading)
                           const CircularProgressIndicator(
                             color: Color(0xFF6366F1),
