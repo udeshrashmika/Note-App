@@ -26,12 +26,9 @@ class ApiClient {
             print(
               "🔑 SECURITY INTERCEPTOR: Unlocked route detected [${options.path}]. Bypassing auth token lookup.",
             );
-
             print(
               "PIPELINE INITIALIZED: [${options.method}] -> Target URI: ${options.baseUrl}${options.path}",
             );
-            print("HEADERS SENT OUT TO SERVER: ${options.headers}");
-
             return handler.next(options);
           }
 
@@ -54,7 +51,6 @@ class ApiClient {
           print(
             "PIPELINE INITIALIZED: [${options.method}] -> Target URI: ${options.baseUrl}${options.path}",
           );
-          print("HEADERS SENT OUT TO SERVER: ${options.headers}");
 
           return handler.next(options);
         },

@@ -50,14 +50,12 @@ class AuthRepository {
         options: Options(headers: {'Authorization': 'Bearer $idToken'}),
       );
 
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        final String? sessionToken =
-            response.data['token'] ?? response.data['access_token'];
+      print("LOGIN RESPONSE STATUS: ${response.statusCode}");
+      print("LOGIN RESPONSE BODY: ${response.data}");
 
-        if (sessionToken != null) {
-          await _secureStorage.write(key: 'auth_token', value: sessionToken);
-          return true;
-        }
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        await _secureStorage.write(key: 'auth_token', value: idToken);
+        return true;
       }
       return false;
     } catch (e) {
