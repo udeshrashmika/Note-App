@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -27,19 +28,26 @@ class ApiClient {
               await _secureStorage.read(key: 'accessToken');
 
           if (token != null && token.isNotEmpty) {
-            options.headers['Authorization'] = 'Bearer $token';
+            options.headers[HttpHeaders.authorizationHeader] = 'Bearer $token';
+            print(
+              "SECURITY INTERCEPTOR: Authenticated token appended successfully.",
+            );
+          } else {
+            print(
+              "SECURITY INTERCEPTOR WARNING: No secure auth token found in flash memory storage.",
+            );
           }
 
           print(
-            "🚨 PIPELINE INITIALIZED: [${options.method}] -> Target URI: ${options.baseUrl}${options.path}",
+            "PIPELINE INITIALIZED: [${options.method}] -> Target URI: ${options.baseUrl}${options.path}",
           );
-          print("🔒 HEADERS SENT OUT TO SERVER: ${options.headers}");
+          print("HEADERS SENT OUT TO SERVER: ${options.headers}");
 
           return handler.next(options);
         },
         onError: (DioException e, handler) {
           print(
-            "❌ BACKEND ERROR REJECTION RESULT [${e.response?.statusCode}]: ${e.response?.data}",
+            "BACKEND ERROR REJECTION RESULT [${e.response?.statusCode}]: ${e.response?.data}",
           );
           return handler.next(e);
         },

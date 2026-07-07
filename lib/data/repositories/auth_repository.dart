@@ -35,7 +35,8 @@ class AuthRepository {
         return false;
       }
 
-      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
       final String? idToken = googleAuth.idToken;
 
       if (idToken == null) {
@@ -61,7 +62,8 @@ class AuthRepository {
       print("Authentication Error: $e");
 
       if (e.toString().contains("No credential available") ||
-          e.toString().contains("Status: 10")) {
+          e.toString().contains("Status: 10") ||
+          e.toString().contains("unknownError")) {
         throw Exception(
           "⚠️ EMULATOR ERROR: No Google Account found on this device.\n"
           "To fix this, minimize the app, open the Android Emulator's 'Settings' app -> "
