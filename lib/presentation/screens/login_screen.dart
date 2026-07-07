@@ -19,11 +19,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     ref.listen<AsyncValue<bool>>(authProvider, (previous, next) {
+      if (next is AsyncData<bool> && context.mounted) {
+        final isAuthenticated = next.value;
+        if (isAuthenticated) {
+          Navigator.pushReplacementNamed(context, '/home');
+        }
+      }
+
       if (next is AsyncError && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: const Text(
-              "Sign-In Error: Make sure a Google Account is active in emulator settings.",
+              "Sign-In Error: Make sure a Google Account is active in phone settings.",
               style: TextStyle(fontWeight: FontWeight.w500),
             ),
             backgroundColor: Colors.redAccent,
@@ -97,7 +104,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        // ✨ PREMIUM CUSTOM BRANDING BADGE (Abstract Canvas Layers)
                         Container(
                           width: 92,
                           height: 92,
@@ -193,9 +199,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    SizedBox(
-                                      width: 22,
-                                      height: 22,
+                                    CustomIconContainer(
                                       child: CustomPainterWidget(
                                         painter: GoogleLogoPainter(),
                                       ),
@@ -227,6 +231,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ],
       ),
     );
+  }
+}
+
+class CustomIconContainer extends StatelessWidget {
+  final Widget child;
+  const CustomIconContainer({required this.child, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(width: 22, height: 22, child: child);
   }
 }
 

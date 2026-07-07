@@ -22,6 +22,19 @@ class ApiClient {
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
+          if (options.path.contains('/auth/login')) {
+            print(
+              "🔑 SECURITY INTERCEPTOR: Unlocked route detected [${options.path}]. Bypassing auth token lookup.",
+            );
+
+            print(
+              "PIPELINE INITIALIZED: [${options.method}] -> Target URI: ${options.baseUrl}${options.path}",
+            );
+            print("HEADERS SENT OUT TO SERVER: ${options.headers}");
+
+            return handler.next(options);
+          }
+
           String? token =
               await _secureStorage.read(key: 'auth_token') ??
               await _secureStorage.read(key: 'token') ??
@@ -30,11 +43,11 @@ class ApiClient {
           if (token != null && token.isNotEmpty) {
             options.headers[HttpHeaders.authorizationHeader] = 'Bearer $token';
             print(
-              "SECURITY INTERCEPTOR: Authenticated token appended successfully.",
+              "🔑 SECURITY INTERCEPTOR: Authenticated token appended successfully to secure endpoint.",
             );
           } else {
             print(
-              "SECURITY INTERCEPTOR WARNING: No secure auth token found in flash memory storage.",
+              "⚠️ SECURITY INTERCEPTOR WARNING: No secure auth token found in flash memory storage.",
             );
           }
 

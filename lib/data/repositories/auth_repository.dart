@@ -1,5 +1,6 @@
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:dio/dio.dart';
 import '../network/api_client.dart';
 import '../network/api_endpoints.dart';
 
@@ -46,6 +47,7 @@ class AuthRepository {
       final response = await _apiClient.dio.post(
         ApiEndpoints.login,
         data: {'token': idToken},
+        options: Options(headers: {'Authorization': 'Bearer $idToken'}),
       );
 
       if (response.statusCode == 200 || response.statusCode == 201) {
@@ -65,10 +67,9 @@ class AuthRepository {
           e.toString().contains("Status: 10") ||
           e.toString().contains("unknownError")) {
         throw Exception(
-          "⚠️ EMULATOR ERROR: No Google Account found on this device.\n"
-          "To fix this, minimize the app, open the Android Emulator's 'Settings' app -> "
-          "'Passwords & Accounts' -> 'Add Account', and log into a Google Account. "
-          "Then try logging in again!",
+          "AUTHENTICATION ERROR: No Google Account found or synced on this device.\n"
+          "Please verify that your physical phone is logged into a valid Google Account "
+          "inside the system settings and try again!",
         );
       }
       rethrow;
